@@ -59,6 +59,12 @@ The statistical design is documented independently of the implementation. Start 
 - [Effect sizes and uncertainty](docs/statistical-methods/EFFECT_SIZES_AND_UNCERTAINTY.md) — original-scale effects, standardized effects, confidence intervals, and practical importance.
 - [Assumptions, multiplicity, and validation](docs/statistical-methods/ASSUMPTIONS_MULTIPLICITY_AND_VALIDATION.md) — diagnostics, multiple testing, simulation, and numerical correctness.
 - [Production acceptance standard](docs/statistical-methods/IMPLEMENTATION_ACCEPTANCE_STANDARD.md) — evidence required before a method is called production-ready.
+- [Combinatorial comparison mathematics](docs/statistical-methods/COMBINATORIAL_COMPARISON_MATHEMATICS.md) — pairwise and higher-order candidate spaces, subsets, redundancy, multiplicity, and bounded execution.
+- [Distribution comparison mathematics](docs/statistical-methods/DISTRIBUTION_COMPARISON_MATHEMATICS.md) — empirical distributions, distances, divergences, optimal transport, kernel methods, and multivariate distribution tests.
+- [Multivariate and high-dimensional statistics](docs/statistical-methods/MULTIVARIATE_AND_HIGH_DIMENSIONAL_STATISTICS.md) — joint comparisons, covariance structures, regularization, dimension reduction, and high-dimensional inference.
+- [Bayesian statistical comparison](docs/statistical-methods/BAYESIAN_STATISTICS.md) — posterior inference, credible intervals, Bayes factors, hierarchical models, predictive checks, and decision theory.
+- [Information theory](docs/statistical-methods/INFORMATION_THEORY.md) — entropy, mutual information, conditional dependence, divergence, and information gain.
+- [Optimization and model comparison](docs/statistical-methods/OPTIMIZATION_AND_MODEL_COMPARISON.md) — parameter estimation, regularization, validation, predictive scoring, hyperparameter tuning, and multi-objective selection.
 
 These documents describe intended scope and standards. They do not imply that every catalogued method has been implemented.
 
