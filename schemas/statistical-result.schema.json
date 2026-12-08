@@ -1,34 +1,552 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/statcompare/schemas/statistical-result.schema.json",
-  "title": "StatCompare Statistical Result",
+  "$id": "https://bradgeigermanager-sketch.github.io/Statistical-Comparison-Toolkit-/schemas/statistical-result.schema.json",
+  "title": "Statistical Comparison Toolkit — Statistical Result",
+  "description": "Traceable result contract separating evidential qualification, estimates, uncertainty, inference, diagnostics, assumptions, provenance, and execution outcome.",
   "type": "object",
-  "required": ["result_id", "job_id", "status", "interpretation_class", "method", "sample_sizes", "provenance"],
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "result_id",
+    "plan_id",
+    "comparison_id",
+    "status",
+    "method",
+    "execution"
+  ],
   "properties": {
-    "result_id": {"type": "string", "minLength": 1},
-    "job_id": {"type": "string", "minLength": 1},
-    "status": {"enum": ["succeeded", "qualified", "skipped", "failed", "cancelled"]},
-    "interpretation_class": {"enum": ["supported_inference", "qualified_inference", "exploratory", "not_comparable", "not_computed"]},
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "result_id": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "comparison_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "supported",
+        "qualified",
+        "exploratory",
+        "not_comparable",
+        "not_computed",
+        "failed",
+        "cancelled"
+      ]
+    },
     "method": {
       "type": "object",
-      "required": ["method_id", "version"],
+      "required": [
+        "method_id",
+        "method_version",
+        "lifecycle_state"
+      ],
       "properties": {
-        "method_id": {"type": "string"},
-        "version": {"type": "string"},
-        "parameters": {"type": "object", "additionalProperties": true}
+        "method_id": {
+          "type": "string"
+        },
+        "method_version": {
+          "type": "string"
+        },
+        "lifecycle_state": {
+          "enum": [
+            "proposed",
+            "specified",
+            "implemented",
+            "validated",
+            "production",
+            "deprecated",
+            "retired"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "selection_rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implementation": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        }
       },
       "additionalProperties": false
     },
-    "estimate": {},
-    "effect_size": {"type": ["object", "null"], "additionalProperties": true},
-    "confidence_interval": {"type": ["object", "null"], "additionalProperties": true},
-    "test_statistic": {"type": ["object", "null"], "additionalProperties": true},
-    "p_value": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-    "adjusted_p_value": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-    "sample_sizes": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
-    "diagnostics": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
-    "warnings": {"type": "array", "items": {"type": "string"}},
-    "provenance": {"type": "object", "additionalProperties": true}
-  },
-  "additionalProperties": false
+    "estimand": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true
+    },
+    "estimate": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "value": {},
+        "scale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contrast": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "effect_size": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true
+    },
+    "uncertainty": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "intervals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "level",
+              "lower",
+              "upper"
+            ],
+            "properties": {
+              "level": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "lower": {},
+              "upper": {},
+              "method": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "simultaneous": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "standard_error": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "standard_deviation": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "distribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "inference": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "test_statistic": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "statistic_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "p_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "adjusted_p_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "adjustment_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alpha": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "decision": {
+          "enum": [
+            "reject_null",
+            "fail_to_reject_null",
+            "equivalent_within_margin",
+            "noninferior_within_margin",
+            "inconclusive",
+            "not_applicable",
+            null
+          ]
+        },
+        "decision_basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "sample": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "n_observations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "n_units": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "n_groups": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "group_sizes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "analysis_population": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "diagnostic_id",
+          "status"
+        ],
+        "properties": {
+          "diagnostic_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "warning",
+              "failed",
+              "not_assessed",
+              "not_applicable"
+            ]
+          },
+          "value": {},
+          "threshold": {},
+          "interpretation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "assumption",
+          "assessment"
+        ],
+        "properties": {
+          "assumption": {
+            "type": "string"
+          },
+          "assessment": {
+            "enum": [
+              "plausible",
+              "questionable",
+              "violated",
+              "not_assessed",
+              "not_applicable"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "consequence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "severity"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "resolution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "input_instance_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "correspondence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "transformation_log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "software": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "random_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "queued",
+            "running",
+            "completed",
+            "partial",
+            "failed",
+            "skipped",
+            "cancelled"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "attempt": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "error": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "interpretation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
 }
