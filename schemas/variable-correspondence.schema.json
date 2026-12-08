@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/statcompare/schemas/variable-correspondence.schema.json",
+  "title": "StatCompare Variable Correspondence",
+  "type": "object",
+  "required": ["correspondence_id", "left_field", "right_field", "status", "confidence", "evidence"],
+  "properties": {
+    "correspondence_id": {"type": "string", "minLength": 1},
+    "left_field": {"type": "string", "minLength": 1},
+    "right_field": {"type": "string", "minLength": 1},
+    "status": {"enum": ["proposed", "confirmed", "rejected", "overridden", "unresolved"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "evidence": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "rationale": {"type": "string"},
+    "reviewed_by": {"type": "string"},
+    "reviewed_at": {"type": "string", "format": "date-time"},
+    "supersedes": {"type": "string"}
+  },
+  "additionalProperties": false
+}
