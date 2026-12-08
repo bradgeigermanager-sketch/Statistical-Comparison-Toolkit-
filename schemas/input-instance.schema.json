@@ -1,17 +1,470 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/statcompare/schemas/input-instance.schema.json",
-  "title": "StatCompare Input Instance",
-  "description": "Envelope for one submitted data instance. The payload is intentionally schema-flexible.",
+  "$id": "https://bradgeigermanager-sketch.github.io/Statistical-Comparison-Toolkit-/schemas/input-instance.schema.json",
+  "title": "Statistical Comparison Toolkit — Input Instance",
+  "description": "Versioned envelope for one heterogeneous dataset instance. Source schema and records remain instance-specific; original values and provenance must be preserved.",
   "type": "object",
-  "required": ["instance_id", "payload"],
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "instance_id",
+    "source",
+    "schema",
+    "data"
+  ],
   "properties": {
-    "instance_id": {"type": "string", "minLength": 1},
-    "label": {"type": "string"},
-    "source": {"type": "object", "additionalProperties": true},
-    "schema_hint": {"type": ["object", "null"], "additionalProperties": true},
-    "observed_at": {"type": "string", "format": "date-time"},
-    "payload": {}
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "instance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_group_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "file",
+            "database",
+            "api",
+            "memory",
+            "inline",
+            "stream",
+            "other"
+          ]
+        },
+        "uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "media_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "content_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_status",
+        "fields"
+      ],
+      "properties": {
+        "schema_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema_status": {
+          "enum": [
+            "declared",
+            "discovered",
+            "partially_discovered",
+            "unknown"
+          ]
+        },
+        "schema_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "primary_key_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "record_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "discovery": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storage_mode"
+      ],
+      "properties": {
+        "storage_mode": {
+          "enum": [
+            "inline_records",
+            "external_reference",
+            "stream_reference",
+            "metadata_only"
+          ]
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partitioning": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "row_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "content_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "design": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observation_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sampling_design": {
+          "enum": [
+            "simple_random",
+            "stratified",
+            "cluster",
+            "multistage",
+            "convenience",
+            "census",
+            "experimental",
+            "observational",
+            "unknown",
+            null
+          ]
+        },
+        "dependence_structure": {
+          "enum": [
+            "independent",
+            "paired",
+            "repeated_measures",
+            "clustered",
+            "longitudinal",
+            "hierarchical",
+            "complex_survey",
+            "unknown",
+            null
+          ]
+        },
+        "subject_id_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cluster_id_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strata_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weight_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field_id",
+              "weight_type"
+            ],
+            "properties": {
+              "field_id": {
+                "type": "string"
+              },
+              "weight_type": {
+                "enum": [
+                  "sampling",
+                  "frequency",
+                  "analytic",
+                  "probability",
+                  "calibration",
+                  "replicate",
+                  "exposure",
+                  "unknown"
+                ]
+              },
+              "replicate_method": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metadata": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "design_metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
   },
-  "additionalProperties": false
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field_id",
+        "name",
+        "observed_type"
+      ],
+      "properties": {
+        "field_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observed_type": {
+          "enum": [
+            "boolean",
+            "integer",
+            "number",
+            "string",
+            "categorical",
+            "ordinal",
+            "date",
+            "datetime",
+            "time",
+            "duration",
+            "binary",
+            "json",
+            "array",
+            "object",
+            "unknown",
+            "mixed"
+          ]
+        },
+        "declared_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurement_scale": {
+          "enum": [
+            "nominal",
+            "ordinal",
+            "interval",
+            "ratio",
+            "binary",
+            "count",
+            "compositional",
+            "unknown",
+            null
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "identifier",
+            "outcome",
+            "exposure",
+            "predictor",
+            "time",
+            "weight",
+            "cluster",
+            "stratum",
+            "group",
+            "feature",
+            "unknown",
+            null
+          ]
+        },
+        "nullable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "missingness": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "categories": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {}
+        },
+        "constraints": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "semantic_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    }
+  }
 }
