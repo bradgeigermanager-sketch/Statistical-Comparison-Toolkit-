@@ -86,3 +86,14 @@ These documents describe intended scope and standards. They do not imply that ev
 Changes to statistical behavior must include the intended question/estimand, applicability rules, assumptions, edge-case behavior, tests, effect-size and uncertainty policy, multiplicity implications, and references where relevant. Avoid presenting exploratory results as confirmatory evidence.
 
 See [the roadmap](docs/ROADMAP.md), [architecture](docs/architecture/OVERVIEW.md), and [statistical method policy](docs/statistical-methods/SELECTION_POLICY.md).
+
+## Additional statistical specifications
+
+- [Complex survey and weighted statistics](docs/statistical-methods/COMPLEX_SURVEY_AND_WEIGHTED_STATISTICS.md) — survey designs, weight semantics, population estimands, and design-based variance.
+- [Causal estimands and identification](docs/statistical-methods/CAUSAL_ESTIMANDS_AND_IDENTIFICATION.md) — causal questions, identification assumptions, design boundaries, and sensitivity.
+- [Missing-data methods and sensitivity](docs/statistical-methods/MISSING_DATA_METHODS_AND_SENSITIVITY.md) — missingness mechanisms, imputation, likelihood, weighting, censoring, and sensitivity.
+- [Measurement error, reliability, and invariance](docs/statistical-methods/MEASUREMENT_ERROR_RELIABILITY_AND_INVARIANCE.md) — measurement models, agreement, reliability, and cross-group comparability.
+- [Compositional data statistics](docs/statistical-methods/COMPOSITIONAL_DATA_STATISTICS.md) — simplex geometry, log-ratio methods, zero handling, and compositional comparisons.
+- [Sequential and adaptive inference](docs/statistical-methods/SEQUENTIAL_AND_ADAPTIVE_INFERENCE.md) — repeated looks, stopping rules, adaptive designs, and time-uniform inference.
+- [Robustness and sensitivity analysis](docs/statistical-methods/ROBUSTNESS_AND_SENSITIVITY_ANALYSIS.md) — influence, robust estimators, analysis variants, and assumption sensitivity.
+- [Predictive calibration and uncertainty](docs/statistical-methods/PREDICTIVE_CALIBRATION_AND_UNCERTAINTY.md) — scoring rules, calibration, prediction intervals, leakage, and model comparison.
