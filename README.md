@@ -107,3 +107,6 @@ See [the roadmap](docs/ROADMAP.md), [architecture](docs/architecture/OVERVIEW.md
 - [Statistical result schema](schemas/statistical-result.schema.json) — estimates, effect sizes, uncertainty, inference, diagnostics, provenance, and execution status.
 
 These are versioned structural contracts, not statistical implementations. Semantic and statistical validity require additional validation beyond JSON Schema.
+
+- [Semantic validation rules](docs/architecture/SEMANTIC_VALIDATION_RULES.md) — cross-contract reference, design, mapping, policy, and result invariants.
+- [Contract examples](examples/contracts/) — illustrative input, correspondence, plan, and result records; result numbers are placeholders only.
