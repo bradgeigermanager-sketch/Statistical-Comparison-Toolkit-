@@ -49,6 +49,19 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
+## Statistical and mathematical documentation
+
+The statistical design is documented independently of the implementation. Start with:
+
+- [Mathematical foundations](docs/statistical-methods/MATHEMATICAL_FOUNDATIONS.md) — estimands, hypotheses, sampling, measurement scales, dependence, uncertainty, and inference.
+- [Statistical test and method catalog](docs/statistical-methods/TEST_CATALOG.md) — planned method families, what each answers, and key assumptions.
+- [Test-selection framework](docs/statistical-methods/TEST_SELECTION_FRAMEWORK.md) — explainable selection from the question and study design.
+- [Effect sizes and uncertainty](docs/statistical-methods/EFFECT_SIZES_AND_UNCERTAINTY.md) — original-scale effects, standardized effects, confidence intervals, and practical importance.
+- [Assumptions, multiplicity, and validation](docs/statistical-methods/ASSUMPTIONS_MULTIPLICITY_AND_VALIDATION.md) — diagnostics, multiple testing, simulation, and numerical correctness.
+- [Production acceptance standard](docs/statistical-methods/IMPLEMENTATION_ACCEPTANCE_STANDARD.md) — evidence required before a method is called production-ready.
+
+These documents describe intended scope and standards. They do not imply that every catalogued method has been implemented.
+
 ## Current limitations
 
 - No statistical test suite is implemented yet.
