@@ -97,3 +97,13 @@ See [the roadmap](docs/ROADMAP.md), [architecture](docs/architecture/OVERVIEW.md
 - [Sequential and adaptive inference](docs/statistical-methods/SEQUENTIAL_AND_ADAPTIVE_INFERENCE.md) — repeated looks, stopping rules, adaptive designs, and time-uniform inference.
 - [Robustness and sensitivity analysis](docs/statistical-methods/ROBUSTNESS_AND_SENSITIVITY_ANALYSIS.md) — influence, robust estimators, analysis variants, and assumption sensitivity.
 - [Predictive calibration and uncertainty](docs/statistical-methods/PREDICTIVE_CALIBRATION_AND_UNCERTAINTY.md) — scoring rules, calibration, prediction intervals, leakage, and model comparison.
+
+## Machine-readable contracts
+
+- [Machine-readable contract architecture](docs/architecture/MACHINE_READABLE_CONTRACTS.md) — contract boundaries, design rules, semantic validation, and versioning.
+- [Input instance schema](schemas/input-instance.schema.json) — heterogeneous dataset identity, local schema, data reference, and study design.
+- [Variable correspondence schema](schemas/variable-correspondence.schema.json) — multi-field mappings, evidence, confidence, unit compatibility, and review.
+- [Comparison plan schema](schemas/comparison-plan.schema.json) — estimands, comparison questions, candidate methods, multiplicity, and bounded execution.
+- [Statistical result schema](schemas/statistical-result.schema.json) — estimates, effect sizes, uncertainty, inference, diagnostics, provenance, and execution status.
+
+These are versioned structural contracts, not statistical implementations. Semantic and statistical validity require additional validation beyond JSON Schema.
