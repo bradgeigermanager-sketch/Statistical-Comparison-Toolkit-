@@ -1,0 +1,19 @@
+[
+  {
+    "subject_id": "A-001",
+    "age_years": 34,
+    "measurements": {"weight_kg": 72.4, "score": 8}
+  },
+  {
+    "subject_id": "A-002",
+    "age_years": 36,
+    "measurements": {"weight_kg": 69.8},
+    "site": "north"
+  },
+  {
+    "subject_id": "A-003",
+    "age_years": null,
+    "measurements": {"weight_kg": "not recorded", "score": 7},
+    "site": "south"
+  }
+]
