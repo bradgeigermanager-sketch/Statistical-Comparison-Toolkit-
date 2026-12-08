@@ -1,0 +1,100 @@
+{
+  "contract_version": "1.0.0",
+  "plan_id": "plan-demo-001",
+  "plan_version": "1.0.0",
+  "status": "review_required",
+  "instance_ids": [
+    "study-A",
+    "study-B"
+  ],
+  "correspondence_ids": [
+    "corr-response-time"
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "cmp-response-time",
+      "scope": "instance_to_instance",
+      "question_type": "difference",
+      "instance_ids": [
+        "study-A",
+        "study-B"
+      ],
+      "variable_refs": [
+        {
+          "instance_id": "study-A",
+          "field_id": "response_ms",
+          "correspondence_id": "corr-response-time"
+        },
+        {
+          "instance_id": "study-B",
+          "field_id": "latency_milliseconds",
+          "correspondence_id": "corr-response-time"
+        }
+      ],
+      "estimand": {
+        "name": "difference in mean response time",
+        "definition": "Mean response time in Study A minus mean response time in Study B after conversion to a common unit.",
+        "target_population": "The populations represented by the two study samples.",
+        "scale": "milliseconds"
+      },
+      "hypotheses": {
+        "null": "The population mean difference is zero.",
+        "alternative": "The population mean difference is not zero.",
+        "direction": "two_sided"
+      },
+      "candidate_methods": [
+        {
+          "method_id": "mean_difference_welch",
+          "selection_role": "primary",
+          "parameters": {},
+          "eligibility": "unassessed",
+          "rationale": "Candidate only; independence, sampling, distributional behavior, and sample sizes must be assessed."
+        },
+        {
+          "method_id": "mean_difference_bootstrap",
+          "selection_role": "sensitivity",
+          "parameters": {
+            "resampling": "within_group"
+          },
+          "eligibility": "unassessed",
+          "rationale": "Sensitivity candidate subject to design-appropriate resampling."
+        }
+      ],
+      "selection_policy": "assisted",
+      "assumptions_to_assess": [
+        "independent observations within each study",
+        "sampling and selection mechanisms support the target estimand"
+      ],
+      "missing_data_policy": {
+        "action": "report_and_assess",
+        "silent_exclusion": false
+      },
+      "outlier_policy": {
+        "action": "diagnose_without_automatic_deletion"
+      },
+      "priority": 1
+    }
+  ],
+  "multiplicity": {
+    "family_id": "demo-family",
+    "strategy": "holm",
+    "alpha": 0.05,
+    "family_definition": "All confirmatory comparisons specified in this plan."
+  },
+  "execution": {
+    "mode": "sequential",
+    "max_workers": 1,
+    "checkpointing": true,
+    "pair_selection": "specified_pairs",
+    "allow_approximation": false
+  },
+  "review": {
+    "required_before_execution": true,
+    "review_notes": "Illustrative plan; approve only after verifying both input instances and the correspondence."
+  },
+  "created_at": "2026-12-08T12:00:00Z",
+  "created_by": "fixture-author",
+  "metadata": {
+    "fixture": true
+  }
+}
