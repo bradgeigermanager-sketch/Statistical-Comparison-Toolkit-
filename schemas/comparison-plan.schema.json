@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/statcompare/schemas/comparison-plan.schema.json",
+  "title": "StatCompare Comparison Plan",
+  "type": "object",
+  "required": ["plan_id", "plan_version", "jobs", "policies"],
+  "properties": {
+    "plan_id": {"type": "string", "minLength": 1},
+    "plan_version": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "instances": {"type": "array", "items": {"type": "string"}},
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["job_id", "question", "instance_ids"],
+        "properties": {
+          "job_id": {"type": "string", "minLength": 1},
+          "question": {"type": "string", "minLength": 1},
+          "instance_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "field_paths": {"type": "array", "items": {"type": "string"}},
+          "method_ids": {"type": "array", "items": {"type": "string"}},
+          "design": {"type": "object", "additionalProperties": true},
+          "status": {"enum": ["planned", "queued", "running", "succeeded", "qualified", "skipped", "failed", "cancelled"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "policies": {
+      "type": "object",
+      "required": ["missing_data", "multiplicity"],
+      "properties": {
+        "missing_data": {"type": "object", "additionalProperties": true},
+        "multiplicity": {"type": "object", "additionalProperties": true},
+        "resource_budget": {"type": "object", "additionalProperties": true},
+        "confirmatory_or_exploratory": {"enum": ["confirmatory", "exploratory", "mixed"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
