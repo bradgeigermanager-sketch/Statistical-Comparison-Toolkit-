@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/statcompare/schemas/statistical-result.schema.json",
+  "title": "StatCompare Statistical Result",
+  "type": "object",
+  "required": ["result_id", "job_id", "status", "interpretation_class", "method", "sample_sizes", "provenance"],
+  "properties": {
+    "result_id": {"type": "string", "minLength": 1},
+    "job_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["succeeded", "qualified", "skipped", "failed", "cancelled"]},
+    "interpretation_class": {"enum": ["supported_inference", "qualified_inference", "exploratory", "not_comparable", "not_computed"]},
+    "method": {
+      "type": "object",
+      "required": ["method_id", "version"],
+      "properties": {
+        "method_id": {"type": "string"},
+        "version": {"type": "string"},
+        "parameters": {"type": "object", "additionalProperties": true}
+      },
+      "additionalProperties": false
+    },
+    "estimate": {},
+    "effect_size": {"type": ["object", "null"], "additionalProperties": true},
+    "confidence_interval": {"type": ["object", "null"], "additionalProperties": true},
+    "test_statistic": {"type": ["object", "null"], "additionalProperties": true},
+    "p_value": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "adjusted_p_value": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "sample_sizes": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "diagnostics": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "provenance": {"type": "object", "additionalProperties": true}
+  },
+  "additionalProperties": false
+}
