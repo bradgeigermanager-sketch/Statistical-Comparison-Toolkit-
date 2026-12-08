@@ -1,42 +1,521 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/statcompare/schemas/comparison-plan.schema.json",
-  "title": "StatCompare Comparison Plan",
+  "$id": "https://bradgeigermanager-sketch.github.io/Statistical-Comparison-Toolkit-/schemas/comparison-plan.schema.json",
+  "title": "Statistical Comparison Toolkit — Comparison Plan",
+  "description": "Inspectable declaration of comparison questions, estimands, candidate methods, multiplicity, and bounded execution. Planning is distinct from running.",
   "type": "object",
-  "required": ["plan_id", "plan_version", "jobs", "policies"],
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "plan_id",
+    "plan_version",
+    "status",
+    "instance_ids",
+    "comparisons"
+  ],
   "properties": {
-    "plan_id": {"type": "string", "minLength": 1},
-    "plan_version": {"type": "string", "minLength": 1},
-    "created_at": {"type": "string", "format": "date-time"},
-    "instances": {"type": "array", "items": {"type": "string"}},
-    "jobs": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review_required",
+        "approved",
+        "running",
+        "paused",
+        "completed",
+        "failed",
+        "cancelled",
+        "superseded"
+      ]
+    },
+    "instance_ids": {
       "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
       "items": {
-        "type": "object",
-        "required": ["job_id", "question", "instance_ids"],
-        "properties": {
-          "job_id": {"type": "string", "minLength": 1},
-          "question": {"type": "string", "minLength": 1},
-          "instance_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-          "field_paths": {"type": "array", "items": {"type": "string"}},
-          "method_ids": {"type": "array", "items": {"type": "string"}},
-          "design": {"type": "object", "additionalProperties": true},
-          "status": {"enum": ["planned", "queued", "running", "succeeded", "qualified", "skipped", "failed", "cancelled"]}
-        },
-        "additionalProperties": false
+        "type": "string"
       }
     },
-    "policies": {
-      "type": "object",
-      "required": ["missing_data", "multiplicity"],
+    "correspondence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/comparison"
+      }
+    },
+    "multiplicity": {
+      "type": [
+        "object",
+        "null"
+      ],
       "properties": {
-        "missing_data": {"type": "object", "additionalProperties": true},
-        "multiplicity": {"type": "object", "additionalProperties": true},
-        "resource_budget": {"type": "object", "additionalProperties": true},
-        "confirmatory_or_exploratory": {"enum": ["confirmatory", "exploratory", "mixed"]}
+        "family_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strategy": {
+          "enum": [
+            "none",
+            "bonferroni",
+            "holm",
+            "hochberg",
+            "hommel",
+            "benjamini_hochberg",
+            "benjamini_yekutieli",
+            "hierarchical",
+            "alpha_spending",
+            "custom",
+            null
+          ]
+        },
+        "alpha": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "q": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "family_definition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dependence_assumption": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "custom_specification": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
       },
-      "additionalProperties": true
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "sequential",
+            "parallel",
+            "distributed",
+            "batch",
+            "incremental",
+            "streaming",
+            "adaptive",
+            "auto",
+            null
+          ]
+        },
+        "max_workers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "resource_budget": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "checkpointing": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "checkpoint_interval": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "retry_policy": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "pair_selection": {
+          "enum": [
+            "all_pairs",
+            "specified_pairs",
+            "within_groups",
+            "between_groups",
+            "sampled_pairs",
+            "pruned_candidates",
+            null
+          ]
+        },
+        "pair_limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "sampling_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "allow_approximation": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "review": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "required_before_execution": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "approved_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "review_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "metadata": {
+      "type": "object"
     }
   },
-  "additionalProperties": false
+  "$defs": {
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparison_id",
+        "scope",
+        "question_type",
+        "variable_refs",
+        "estimand"
+      ],
+      "properties": {
+        "comparison_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "one_sample",
+            "instance_to_instance",
+            "group_to_group",
+            "field_to_field",
+            "multivariate",
+            "higher_order",
+            "temporal",
+            "structural"
+          ]
+        },
+        "question_type": {
+          "enum": [
+            "difference",
+            "similarity",
+            "equivalence",
+            "noninferiority",
+            "association",
+            "agreement",
+            "dispersion",
+            "distributional_distance",
+            "prediction",
+            "causal_effect",
+            "goodness_of_fit",
+            "structure",
+            "descriptive",
+            "other"
+          ]
+        },
+        "instance_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variable_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "instance_id",
+              "field_id"
+            ],
+            "properties": {
+              "instance_id": {
+                "type": "string"
+              },
+              "field_id": {
+                "type": "string"
+              },
+              "correspondence_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "estimand": {
+          "type": "object",
+          "required": [
+            "name",
+            "definition"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "definition": {
+              "type": "string"
+            },
+            "target_population": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "contrast": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "hypotheses": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "null": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "alternative": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "direction": {
+              "enum": [
+                "two_sided",
+                "greater",
+                "less",
+                "not_applicable",
+                null
+              ]
+            },
+            "equivalence_margin": {
+              "type": [
+                "number",
+                "object",
+                "null"
+              ]
+            },
+            "noninferiority_margin": {
+              "type": [
+                "number",
+                "object",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "design": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "candidate_methods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "method_id"
+            ],
+            "properties": {
+              "method_id": {
+                "type": "string"
+              },
+              "selection_role": {
+                "enum": [
+                  "primary",
+                  "sensitivity",
+                  "exploratory",
+                  "fallback_candidate"
+                ]
+              },
+              "parameters": {
+                "type": "object"
+              },
+              "eligibility": {
+                "enum": [
+                  "unassessed",
+                  "eligible",
+                  "ineligible",
+                  "conditional"
+                ]
+              },
+              "rationale": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "selection_policy": {
+          "enum": [
+            "manual",
+            "assisted",
+            "automatic_with_review",
+            "automatic",
+            null
+          ]
+        },
+        "assumptions_to_assess": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_data_policy": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "outlier_policy": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "practical_significance": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "priority": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
 }
