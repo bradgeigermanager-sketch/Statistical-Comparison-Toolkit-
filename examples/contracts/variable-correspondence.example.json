@@ -1,0 +1,59 @@
+{
+  "contract_version": "1.0.0",
+  "correspondence_id": "corr-response-time",
+  "members": [
+    {
+      "instance_id": "study-A",
+      "field_id": "response_ms",
+      "field_name_snapshot": "response_ms"
+    },
+    {
+      "instance_id": "study-B",
+      "field_id": "latency_milliseconds",
+      "field_name_snapshot": "latency_milliseconds"
+    }
+  ],
+  "status": "confirmed",
+  "mapping_basis": "semantic",
+  "confidence": 0.98,
+  "confidence_interpretation": "High-confidence reviewed semantic mapping; not a calibrated probability.",
+  "evidence": [
+    {
+      "evidence_type": "description_similarity",
+      "description": "Both source dictionaries define elapsed response latency."
+    },
+    {
+      "evidence_type": "type_compatibility",
+      "description": "Both fields are numeric measurements on a ratio scale."
+    }
+  ],
+  "semantic_concept": "response time",
+  "measurement_compatibility": "convertible",
+  "unit_mapping": {
+    "source_unit": "ms",
+    "target_unit": "s",
+    "conversion": {
+      "operation": "divide",
+      "constant": 1000
+    },
+    "conversion_status": "validated"
+  },
+  "transformation": {
+    "operation": "unit_conversion",
+    "parameters": {
+      "from": "ms",
+      "to": "s",
+      "factor": 0.001
+    },
+    "reversible": true,
+    "validation_status": "validated"
+  },
+  "review": {
+    "reviewer": "fixture-reviewer",
+    "reviewed_at": "2026-12-08T12:00:00Z",
+    "decision_reason": "Definitions and unit metadata reviewed."
+  },
+  "metadata": {
+    "fixture": true
+  }
+}
