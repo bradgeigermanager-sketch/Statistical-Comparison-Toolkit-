@@ -68,6 +68,12 @@ The statistical design is documented independently of the implementation. Start 
 
 These documents describe intended scope and standards. They do not imply that every catalogued method has been implemented.
 
+## Integration and implementation planning
+
+- [Cross-document integration review](docs/statistical-methods/CROSS_DOCUMENT_INTEGRATION_REVIEW.md) — consistency rules, overlap map, technical cautions, and remaining cross-cutting gaps.
+- [Unified method registry](docs/statistical-methods/UNIFIED_METHOD_REGISTRY.md) — stable method identities, registry fields, applicability states, lifecycle, and extension requirements.
+- [Implementation priority matrix](docs/statistical-methods/IMPLEMENTATION_PRIORITY_MATRIX.md) — P0 foundations, P1 core production candidates, and advanced/specialized implementation tiers.
+
 ## Current limitations
 
 - No statistical test suite is implemented yet.
