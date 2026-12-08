@@ -1,0 +1,63 @@
+# Statistical Comparison Toolkit
+
+A schema-flexible, statistically rigorous toolkit for comparing heterogeneous data instances, datasets, groups, variables, distributions, and time-dependent observations.
+
+> **Project status:** Initial foundation. This repository establishes architecture, data contracts, and development direction. Statistical procedures will be added incrementally with tests, documented assumptions, and reproducibility metadata. This scaffold is not yet a validated statistical analysis package.
+
+## Goals
+
+- Accept data whose schemas are unknown in advance and may differ between instances.
+- Discover structure, types, units, missingness, and candidate semantic correspondences without silently rewriting source data.
+- Plan comparisons across variables, instances, groups, multivariate structures, and time.
+- Select methods according to data type, study design, assumptions, and the question being asked—not by indiscriminately running every test.
+- Make analyses reproducible and auditable: preserve inputs or stable references, transformations, exclusions, method versions, parameters, diagnostics, and warnings.
+- Scale from one-at-a-time analysis to controlled parallel and distributed execution.
+- Expose stable Python APIs first, with future CLI, service API, and integration adapters.
+
+## Design principles
+
+1. **Schema independence:** discover input schemas rather than assuming one global schema.
+2. **Semantic caution:** similar values or distributions do not establish that variables mean the same thing.
+3. **Plan before execution:** comparison generation is reviewable and separable from computation.
+4. **Applicability before breadth:** run a method only when its requirements and design assumptions are sufficiently met.
+5. **No silent data loss:** exclusions, coercions, missing-data handling, and transformations are explicit.
+6. **Uncertainty is first-class:** report effect sizes and uncertainty intervals alongside inferential statistics where appropriate.
+7. **Multiplicity is managed:** large test families require an explicit error-rate or exploratory policy.
+8. **Reproducibility:** record seeds, software versions, parameters, and provenance.
+9. **Bounded computation:** estimate workload and apply explicit limits before generating combinatorial comparisons.
+10. **Extensibility:** methods, adapters, correspondence strategies, and execution backends are registrable.
+
+## Repository map
+
+- `src/statcompare/` — Python package.
+- `schemas/` — versioned JSON Schema contracts.
+- `docs/architecture/` — component boundaries and design decisions.
+- `docs/schema-discovery/` — heterogeneous input and correspondence policy.
+- `docs/statistical-methods/` — method registry and selection safeguards.
+- `docs/execution-model/` — planning, scheduling, and resource controls.
+- `examples/` — illustrative inputs.
+- `tests/` — automated tests.
+- `.github/workflows/` — continuous integration.
+
+## Development setup
+
+Requires Python 3.10 or newer.
+
+```bash
+python -m venv .venv
+python -m pip install -e ".[dev]"
+pytest
+```
+
+## Current limitations
+
+- No statistical test suite is implemented yet.
+- Semantic variable matching is a proposal mechanism, not an automatic assertion of equivalence.
+- JSON Schemas are initial contracts and will evolve through explicit versioning.
+- The project has not yet selected a license. No license grant should be inferred until one is approved and added.
+
+## Change control
+
+Changes to statistical behavior must include the intended question/estimand, applicability rules, assumptions, edge-case behavior, tests, effect-size and uncertainty policy, multiplicity implications, and references where relevant. Avoid presenting exploratory results as confirmatory evidence.
+
+See [the roadmap](docs/ROADMAP.md), [architecture](docs/architecture/OVERVIEW.md), and [statistical method policy](docs/statistical-methods/SELECTION_POLICY.md).
