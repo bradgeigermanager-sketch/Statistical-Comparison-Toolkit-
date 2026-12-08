@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/statcompare/schemas/input-instance.schema.json",
+  "title": "StatCompare Input Instance",
+  "description": "Envelope for one submitted data instance. The payload is intentionally schema-flexible.",
+  "type": "object",
+  "required": ["instance_id", "payload"],
+  "properties": {
+    "instance_id": {"type": "string", "minLength": 1},
+    "label": {"type": "string"},
+    "source": {"type": "object", "additionalProperties": true},
+    "schema_hint": {"type": ["object", "null"], "additionalProperties": true},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "payload": {}
+  },
+  "additionalProperties": false
+}
