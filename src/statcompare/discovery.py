@@ -54,7 +54,10 @@ def discover_schema(data: Any) -> DiscoveryReport:
                 count=1,
                 missing_count=int(data is None),
             ),),
-            warnings=("Input is not a mapping or a sequence of mappings; only root type was observed.",),
+            warnings=(
+                "Input is not a mapping or a sequence of mappings; "
+                "only root type was observed."
+            ),
         )
 
     if not records:
