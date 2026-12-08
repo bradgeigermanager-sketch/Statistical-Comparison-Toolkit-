@@ -1,0 +1,80 @@
+{
+  "contract_version": "1.0.0",
+  "instance_id": "study-A",
+  "dataset_group_id": "demo-study",
+  "label": "Study A observations",
+  "source": {
+    "source_type": "inline",
+    "version": "1",
+    "provenance": [
+      {
+        "activity": "illustrative fixture"
+      }
+    ]
+  },
+  "schema": {
+    "schema_status": "declared",
+    "fields": [
+      {
+        "field_id": "participant_id",
+        "name": "participant_id",
+        "observed_type": "string",
+        "role": "identifier",
+        "measurement_scale": "nominal",
+        "nullable": false,
+        "semantic_tags": [
+          "participant identifier"
+        ],
+        "metadata": {}
+      },
+      {
+        "field_id": "response_ms",
+        "name": "response_ms",
+        "observed_type": "number",
+        "measurement_scale": "ratio",
+        "unit": "ms",
+        "role": "outcome",
+        "nullable": false,
+        "semantic_tags": [
+          "response time"
+        ],
+        "metadata": {}
+      }
+    ],
+    "primary_key_fields": [
+      "participant_id"
+    ],
+    "record_count": 3
+  },
+  "data": {
+    "storage_mode": "inline_records",
+    "records": [
+      {
+        "participant_id": "p1",
+        "response_ms": 410
+      },
+      {
+        "participant_id": "p2",
+        "response_ms": 435
+      },
+      {
+        "participant_id": "p3",
+        "response_ms": 398
+      }
+    ],
+    "row_count": 3
+  },
+  "design": {
+    "observation_unit": "participant",
+    "sampling_design": "observational",
+    "dependence_structure": "independent",
+    "subject_id_field": "participant_id",
+    "weight_fields": [],
+    "cluster_id_fields": [],
+    "strata_fields": [],
+    "design_metadata": {}
+  },
+  "metadata": {
+    "fixture": true
+  }
+}
